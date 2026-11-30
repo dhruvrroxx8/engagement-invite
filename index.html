@@ -140,7 +140,7 @@ button,input,textarea,select{font:inherit}
 .screen.active .rev-4{animation:lineReveal .85s ease both 1.05s}
 .screen.active .rev-5{animation:lineReveal .85s ease both 1.35s}
 
-/* Full-Screen Embossed Botanical Envelope & Slow-Motion Golden Flash (matching video_1.mp4) */
+/* Full-Screen Embossed Botanical Envelope & Slow-Motion Golden Flash */
 @keyframes sealPulse{
   0%,100%{transform:translate(-50%,-50%) scale(1);box-shadow:0 8px 24px rgba(92,58,18,.35),0 0 0 0 rgba(212,163,89,.45)}
   50%{transform:translate(-50%,-50%) scale(1.03);box-shadow:0 10px 28px rgba(92,58,18,.48),0 0 0 12px rgba(212,163,89,0)}
@@ -156,11 +156,9 @@ button,input,textarea,select{font:inherit}
   perspective:1400px;
   background:radial-gradient(circle at 50% 48%,#faece9 0%,#efd6d1 65%,#e4c4be 100%);
 }
-/* Embossed botanical palm & floral relief SVG texture */
 .emboss-svg{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
 }
-/* Top Ganesh Blessing floating delicately above the seal */
 .ganpati-overlay{
   position:absolute;top:max(22px,4.5dvh);left:0;right:0;z-index:7;
   display:flex;flex-direction:column;align-items:center;pointer-events:none;
@@ -658,22 +656,17 @@ button,input,textarea,select{font:inherit}
               </filter>
             </defs>
             <g filter="url(#embossRelief)" stroke="#e6c8c2" stroke-width="1.4" fill="#f1dad5">
-              <!-- Left & Right Diagonal Crease Trim -->
               <path d="M0 295 L200 460 L400 295" fill="none" stroke="#dfb9b2" stroke-width="2"/>
-              <!-- Embossed Botanical Rosettes & Leaves on Lower Pocket -->
               <circle cx="88" cy="495" r="24"/>
               <circle cx="88" cy="495" r="14"/>
               <circle cx="312" cy="495" r="24"/>
               <circle cx="312" cy="495" r="14"/>
-              <!-- Sweeping Palm Fronds Bottom Left -->
               <path d="M40 820 C52 720 75 645 120 580" fill="none" stroke-width="2.2"/>
               <path d="M120 580 C90 568 62 574 42 592 M112 600 C80 592 52 600 32 620 M102 622 C70 618 42 628 24 648 M92 646 C62 644 36 656 18 676" fill="none"/>
               <path d="M120 580 C142 595 156 618 162 645 M112 600 C134 618 148 642 152 668 M102 622 C124 642 136 666 140 692" fill="none"/>
-              <!-- Sweeping Palm Fronds Bottom Right -->
               <path d="M360 820 C348 720 325 645 280 580" fill="none" stroke-width="2.2"/>
               <path d="M280 580 C310 568 338 574 358 592 M288 600 C320 592 348 600 368 620 M298 622 C330 618 358 628 376 648 M308 646 C338 644 364 656 382 676" fill="none"/>
               <path d="M280 580 C258 595 244 618 238 645 M288 600 C266 618 252 642 248 668 M298 622 C276 642 264 666 260 692" fill="none"/>
-              <!-- Center Botanical Medallion -->
               <circle cx="200" cy="675" r="34"/>
               <circle cx="200" cy="675" r="22"/>
               <circle cx="200" cy="675" r="10"/>
@@ -685,15 +678,11 @@ button,input,textarea,select{font:inherit}
         <div class="env-top-flap">
           <svg class="emboss-svg" viewBox="0 0 400 820" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
             <g filter="url(#embossRelief)" stroke="#e5c5bf" stroke-width="1.4" fill="#f3ddd8">
-              <!-- V-Flap Embossed Border -->
               <path d="M0 296 L200 462 L400 296" fill="none" stroke="#dcb4ad" stroke-width="2.2"/>
-              <!-- Top Left Embossed Palm Tree -->
               <path d="M48 310 C56 225 74 165 104 115" fill="none" stroke-width="2.4"/>
               <path d="M104 115 C74 102 44 108 22 126 M104 115 C78 126 54 144 38 168 M104 115 C128 96 158 98 182 114 M104 115 C132 118 156 134 172 156 M104 115 C94 84 74 66 48 58 M104 115 C114 84 134 68 158 62" fill="none"/>
-              <!-- Top Right Embossed Palm Tree -->
               <path d="M352 310 C344 225 326 165 296 115" fill="none" stroke-width="2.4"/>
               <path d="M296 115 C326 102 356 108 378 126 M296 115 C322 126 346 144 362 168 M296 115 C272 96 242 98 218 114 M296 115 C268 118 244 134 228 156 M296 115 C306 84 326 66 352 58 M296 115 C286 84 266 68 242 62" fill="none"/>
-              <!-- Embossed Floral Medallions around Seal -->
               <circle cx="200" cy="215" r="32"/>
               <circle cx="200" cy="215" r="19"/>
               <circle cx="132" cy="285" r="20"/>
@@ -976,21 +965,17 @@ function openInvite() {
   if (envelopeEl.classList.contains('opened') || isTransitioning) return;
   if (window.requestGyroOnGesture) window.requestGyroOnGesture();
 
-  // Start background song on loop immediately on user tap
   if (!musicOn && !userToggledMusic) {
     toggleMusic(true);
   }
 
-  // Step 1: Slow-motion V-flap opening + golden interior glow + rising sparks
   envelopeEl.classList.add('opened');
   spawnEnvelopeSparks();
 
-  // Step 2: Bright white-gold flash peaks as the seal rises
   setTimeout(() => {
     flashOverlay.classList.add('blinding');
   }, 1350);
 
-  // Step 3: Reveal the invitation underneath while flash dissolves away slowly
   setTimeout(() => {
     opening.classList.remove('active');
     opening.style.display = 'none';
@@ -1216,7 +1201,7 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-/* --- Background MP3 Song Player (40% Volume) --- */
+/* --- Background MP3 Song Player (40% Volume, Looping) --- */
 const bgAudio = document.getElementById('bgAudio');
 bgAudio.volume = 0.4;
 let musicOn = false, userToggledMusic = false;
